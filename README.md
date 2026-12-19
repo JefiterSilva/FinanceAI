@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FinanceAI
+
+A personal finance management application that helps users track income and expenses, organize transactions by category, and understand where their money goes each month.
+
+> *Status:* Work in progress. Project setup and database modeling are complete. Authentication and the dashboard are currently in development.
+
+## Tech Stack
+
+- *Next.js 14* and *React 18* — full-stack React framework
+- *TypeScript* — static typing across the codebase
+- *Tailwind CSS* and *shadcn/ui* — styling and UI components
+- *Prisma* — type-safe database access and migrations
+- *PostgreSQL* — relational database
+- *Clerk* — user authentication
+
+## Features
+
+- [x] Project setup from scratch
+- [x] Database schema modeled with Prisma
+- [ ] User authentication with Clerk
+- [ ] Create, edit, and delete transactions
+- [ ] Income and expense categories
+- [ ] Dashboard with balance and monthly summary
+- [ ] Charts to visualize spending over time
+- [ ] Deployed demo with a test account
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
-```bash
+- Node.js 18 or later
+- A PostgreSQL database
+- A Clerk account
+
+### Installation
+
+bash
+git clone https://github.com/JefiterSilva/FinanceAI.git
+cd FinanceAI
+npm install
+
+
+Create a .env file based on .env.example and fill in your own values:
+
+bash
+DATABASE_URL="postgresql://user:password@host:5432/database"
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=""
+CLERK_SECRET_KEY=""
+
+
+Generate the Prisma client, run the migrations, and start the development server:
+
+bash
+npx prisma generate
+npx prisma migrate dev
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open http://localhost:3000 in your browser.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Roadmap
 
-## Learn More
+1. Finish authentication and protect private routes.
+2. Build the transactions CRUD with input validation.
+3. Add the dashboard, balance calculation, and monthly filters.
+4. Add tests for the critical business rules.
+5. Deploy the application and publish a demo account.
 
-To learn more about Next.js, take a look at the following resources:
+## About This Project
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+FinanceAI is part of my transition into full-stack development. I am building it from scratch to practice data modeling, authentication, server-side rendering, and product development, with the goal of creating a complete application that I can explain and defend in a technical interview.
+~
